@@ -1,7 +1,10 @@
 import Shutter from './Shutter';
 
-const EMAIL = 'hello@melaniebaratto.com';
-const LINKS = ['GitHub', 'LinkedIn', 'Read.cv'];
+const EMAIL = 'melaniesigrid@protonmail.com';
+const LINKS = [
+  { label: 'GitHub', href: 'https://github.com/melaniesigrid' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/melaniesigrid' },
+];
 
 export default function Contact() {
   return (
@@ -16,8 +19,11 @@ export default function Contact() {
         </a>
         <ul className="contact__links">
           {LINKS.map((link) => (
-            <li key={link}>
-              <span>{link}</span>
+            <li key={link.label}>
+              <a href={link.href} target="_blank" rel="noreferrer">
+                {link.label}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
             </li>
           ))}
         </ul>
@@ -34,7 +40,7 @@ export default function Contact() {
         <span>
           {'It’s '}
           <time id="contact-time">--:--</time>
-          {' where Melanie is.'}
+          {' in Toronto.'}
         </span>
         <a data-scroll="#top" role="link" tabIndex={0}>
           Back to twelve ↑

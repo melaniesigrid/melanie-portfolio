@@ -7,34 +7,34 @@ import star from '../assets/objects/star.webp';
 
 const FACTS = [
   { label: 'Based in', value: 'Toronto, Canada' },
-  { label: 'Does', value: 'Full-stack, clinical tech' },
+  { label: 'Does', value: 'Front end and full stack' },
   { label: 'Now', value: 'Corvita Biomedical' },
-  { label: 'Hours', value: '10:00 to 19:00, most days' },
+  { label: 'Speaks', value: 'English, Spanish, German, French, Russian' },
 ];
 
 // Each thing shows its note in the line below when picked.
 const THINGS = [
   {
     name: 'a curious cat',
-    note: 'reminds Melanie to stay curious and find a little wonder.',
+    note: 'is for the side projects: a black hole ray tracer, a Go trainer, a few essays.',
     src: catBlue,
     alt: 'Blue cat silhouette',
   },
   {
     name: 'a chrome heart',
-    note: 'came off a jacket and never went back on.',
+    note: 'is for the clinical work, software for the people who look after newborns.',
     src: heartChrome,
     alt: 'Chrome heart',
   },
   {
     name: 'a chrome star',
-    note: 'was a prize for something nobody remembers.',
+    note: 'is for Go, which she plays in Pair Go tournaments.',
     src: star,
     alt: 'Chrome star',
   },
   {
     name: 'a disco ball',
-    note: 'hangs over the desk and catches the four o’clock sun.',
+    note: 'is for music, the other thing she makes.',
     src: disco,
     alt: 'Disco ball',
   },
@@ -42,19 +42,23 @@ const THINGS = [
 
 // Callouts pinned to the portrait. x and y are fractions of the portrait box.
 const MARKS = [
-  { x: '.52', y: '.07', label: '(A) Focus', text: 'clinical software for the NICU' },
-  { x: '.37', y: '.265', label: '(B) Context', text: 'former medical interpreter' },
-  { x: '.12', y: '.55', label: '(C) Stack', text: 'React, TypeScript, Native' },
-  { x: '.66', y: '.71', label: '(D) Rules', text: 'mapping standards & regulations' },
+  { x: '.46', y: '.06', label: '(A) Focus', text: 'clinical software for the NICU' },
+  { x: '.27', y: '.135', label: '(B) In hand', text: 'an ECG sensor module' },
+  { x: '.2', y: '.36', label: '(C) Before code', text: 'medical interpreter' },
+  { x: '.3', y: '.55', label: '(D) Stack', text: 'React, TypeScript, React Native' },
+  { x: '.66', y: '.73', label: '(E) Rules', text: 'device standards and regulations' },
 ];
 
-// Where the frame sits over the portrait before the ASCII pass starts.
+// Where the frame sits over the portrait: around the head and the raised hand.
 const PORTRAIT_FRAME = {
-  '--fx': '16%',
-  '--fy': '1%',
-  '--fw': '50%',
-  '--fh': '38%',
+  '--fx': '11%',
+  '--fy': '2%',
+  '--fw': '63%',
+  '--fh': '21%',
 } as CSSProperties;
+
+// The point the zoom into Selected Work passes through: the board in her hand (x, y, radius).
+const PORTRAIT_LENS = '.265,.12,.035';
 
 export default function About() {
   return (
@@ -66,10 +70,10 @@ export default function About() {
           About
         </h2>
         <p className="about__say" data-sweep="">
-          {'Melanie keeps things. '}
-          <em>Stamps, keys, a curious cat, a chrome heart or two</em>: small objects that happened
-          to be there at the right hour. By day she builds clinical software that will revolutionize
-          the NICU. This site is the drawer where the work and the things live together.
+          {'Melanie builds software for clinical teams. '}
+          <em>Right now that means the screens and tools nurses use in the NICU</em>, at Corvita
+          Biomedical in Toronto. Before this she built fintech and insurance products, and before
+          any code she was a medical interpreter in English and Spanish.
         </p>
 
         <dl className="about__facts">
@@ -109,17 +113,20 @@ export default function About() {
         className="portrait"
         id="portrait"
         style={PORTRAIT_FRAME}
-        data-lens=".378,.29,.05"
+        data-lens={PORTRAIT_LENS}
         tabIndex={0}
       >
-        <canvas role="img" aria-label="Placeholder portrait, drawn in moving characters" />
+        <canvas
+          role="img"
+          aria-label="Portrait of Melanie holding up a small circuit board, drawn in moving characters"
+        />
         <img src={portrait} alt="" width="720" height="939" />
         <span className="portrait__frame" aria-hidden="true">
           <b>[MEL]</b>
         </span>
         <figcaption>
           <span id="portrait-status">ASCII 0% complete</span>
-          <span>placeholder portrait</span>
+          <span>Melanie, at her desk</span>
         </figcaption>
       </figure>
 

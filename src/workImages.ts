@@ -10,8 +10,8 @@ import falkon2 from './assets/work/falkon-2.webp';
 import microverse1 from './assets/work/microverse-1.webp';
 import medicalInterpretation1 from './assets/work/medical-interpretation-1.webp';
 import medicalInterpretation2 from './assets/work/medical-interpretation-2.webp';
-import clinicalResearch1 from './assets/work/clinical-research-1.webp';
-import clinicalResearch2 from './assets/work/clinical-research-2.webp';
+import northbound1 from './assets/work/northbound-1.webp';
+import northbound2 from './assets/work/northbound-2.webp';
 
 export const WORK_IMAGES: Record<string, string> = {
   'ark-monitor-1': arkMonitor1,
@@ -25,6 +25,6 @@ export const WORK_IMAGES: Record<string, string> = {
   'microverse-1': microverse1,
   'medical-interpretation-1': medicalInterpretation1,
   'medical-interpretation-2': medicalInterpretation2,
-  'clinical-research-1': clinicalResearch1,
-  'clinical-research-2': clinicalResearch2,
+  'northbound-1': northbound1,
+  'northbound-2': northbound2,
 };

@@ -8,9 +8,11 @@ export function initFlow(runtime) {
   const pad = (n) => String(n).padStart(2, '0');
 
   let shownTime = '';
-  function clock() {                                         
-    const d = new Date();
-    const stamp = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  // The contact line shows the time in Toronto, whatever the visitor's own time zone is.
+  const toronto = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  function clock() {
+    const parts = Object.fromEntries(toronto.formatToParts(new Date()).map((part) => [part.type, part.value]));
+    const stamp = `${pad(Number(parts.hour))}:${pad(Number(parts.minute))}`;
     if (timeEl && stamp !== shownTime) { shownTime = stamp; timeEl.textContent = stamp; timeEl.dateTime = stamp; }
   }
 

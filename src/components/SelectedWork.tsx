@@ -12,50 +12,52 @@ const PROJECTS: Project[] = [
   {
     title: 'ARK Monitor',
     meta: 'Clinical, 2026',
-    blurb: 'A cutting-edge medical monitor interface for the ARK baby incubator.',
+    blurb: 'The bedside monitor interface for the ARK neonatal incubator at Corvita Biomedical.',
     images: ['ark-monitor-1', 'ark-monitor-2'],
   },
   {
     title: 'HANNAH App',
     meta: 'AI / Mobile, 2026',
-    blurb: 'A voice-recording app for NICU nurses with local transcription AI.',
+    blurb: 'A voice notes app for NICU nurses, with transcription that runs on the device.',
     images: ['hannah-1', 'hannah-2'],
   },
   {
     title: 'Corvita Dashboard',
     meta: 'Web, 2026',
-    blurb: 'Tracking nurse activity for clinical research studies.',
+    blurb: 'A dashboard that tracks nursing activity for clinical research studies.',
     images: ['corvita-dashboard-1'],
   },
   {
-    title: 'Wealthscope',
-    meta: 'Fintech, 2023',
-    blurb: 'Financial technology and portfolio analytics.',
-    images: ['wealthscope-1'],
-  },
-  {
     title: 'Falkon Technologies',
-    meta: 'Full-stack, 2022',
-    blurb: 'Software solutions for healthcare and insurance.',
+    meta: 'Insurance, 2025/26',
+    blurb:
+      'React micro frontends for insurance clients, and a mobile app for an interior design studio.',
     images: ['falkon-1', 'falkon-2'],
   },
   {
+    title: 'Wealthscope',
+    meta: 'Fintech, 2022/24',
+    blurb: 'Front-end development for a portfolio analytics platform.',
+    images: ['wealthscope-1'],
+  },
+  {
     title: 'Microverse',
-    meta: 'Web, 2021',
-    blurb: 'Global peer-to-peer learning platform.',
+    meta: 'Code review, 2021/22',
+    blurb: 'Code Reviewer for a remote software school, working in Ruby and Rails.',
     images: ['microverse-1'],
   },
   {
     title: 'Medical Interpretation',
-    meta: 'Healthcare, 2019',
-    blurb: 'English–Spanish medical interpretation for US hospitals.',
+    meta: 'Healthcare, 2021',
+    blurb: 'English and Spanish interpreting for patients and staff in US hospitals.',
     images: ['medical-interpretation-1', 'medical-interpretation-2'],
   },
   {
-    title: 'Clinical Research',
-    meta: 'Research, 2025',
-    blurb: 'Careful, research-backed design for those who care.',
-    images: ['clinical-research-1', 'clinical-research-2'],
+    title: 'Northbound Studio',
+    meta: 'Own studio',
+    blurb:
+      'Northbound Software Studio is her own. Its products include ZipQuarry for local prospecting and DueBook for repeat customers.',
+    images: ['northbound-1', 'northbound-2'],
   },
 ];
 
