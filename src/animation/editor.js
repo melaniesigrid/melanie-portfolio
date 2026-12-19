@@ -12,13 +12,15 @@ export function initEditor(runtime) {
     id: index === 0 ? 'name' : 'title',
     text: el.textContent,
   }));
-  const mode = matchMedia('(max-aspect-ratio: 4/5)').matches ? 'portrait' : 'landscape';
+  const currentMode = () => (matchMedia('(max-aspect-ratio: 4/5)').matches ? 'portrait' : 'landscape');
+  const mode = currentMode();
   const storageKey = `portfolio.hero.layout.v1.${mode}`;
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const round = (value) => Math.round(value * 100) / 100;
   let editing = false;
   let drag = null;
   let current = [];
+  let usingDefault = false;
 
   function capture() {
     const bounds = hero.getBoundingClientRect();
@@ -53,6 +55,7 @@ export function initEditor(runtime) {
   }
 
   function changed() {
+    usingDefault = false;
     status.textContent = 'Unsaved changes. Save on this device or export the JSON.';
   }
 
@@ -190,20 +193,43 @@ export function initEditor(runtime) {
     } catch { return false; }
   }
 
-  async function restoreExportedDefault() {
-    try {
-      const data = JSON.parse(JSON.stringify(defaultLayout));
-      if (!validLayout(data)) return;
-      current = data.words.map((word) => ({
-        fontSizePx: clamp(word.fontSizePx, 8, 500),
-        xPct: clamp(word.xPct, -50, 150),
-        yPct: clamp(word.yPct, -50, 150),
-      }));
-      current.forEach((_, index) => apply(index));
-      updateFields();
-      status.textContent = 'Using the default hero-layout.json.';
-    } catch {   }
+  const clearInline = () => words.forEach((word) => {
+    ['left', 'right', 'top', 'bottom', 'font-size', '--wx', '--wy'].forEach((property) => word.el.style.removeProperty(property));
+  });
+
+  // hero-layout.json was arranged on one screen. Its positions are percentages, but its font
+  // sizes are pixels, so they are scaled to the current hero. It only applies in the
+  // orientation it was made for; otherwise the stylesheet's own layout is used.
+  function restoreExportedDefault() {
+    const data = defaultLayout;
+    if (!validLayout(data)) return false;
+    if (data.viewport?.mode && data.viewport.mode !== currentMode()) return false;
+    const bounds = hero.getBoundingClientRect();
+    const scale = data.viewport?.width && data.viewport?.height
+      ? Math.min(bounds.width / data.viewport.width, bounds.height / data.viewport.height)
+      : 1;
+    current = data.words.map((word) => ({
+      fontSizePx: round(clamp(word.fontSizePx * scale, 8, 500)),
+      xPct: clamp(word.xPct, -50, 150),
+      yPct: clamp(word.yPct, -50, 150),
+    }));
+    current.forEach((_, index) => apply(index));
+    updateFields();
+    usingDefault = true;
+    status.textContent = 'Using the default hero-layout.json.';
+    return true;
   }
+
+  // Keep the default layout fitted when the window is resized or the device is rotated.
+  let refit = 0;
+  runtime.listen(window, 'resize', () => {
+    if (!usingDefault || editing) return;
+    clearTimeout(refit);
+    refit = runtime.timeout(() => {
+      clearInline();
+      if (!restoreExportedDefault()) { usingDefault = true; current = capture(); updateFields(); }
+    }, 150);
+  });
 
   function setEditing(next) {
     editing = next;
@@ -279,15 +305,14 @@ export function initEditor(runtime) {
   });
   runtime.listen(document.getElementById('hero-editor-reset'), 'click', () => {
     try { localStorage.removeItem(storageKey); } catch {   }
-    words.forEach((word) => {
-      ['left', 'right', 'top', 'bottom', 'font-size', '--wx', '--wy'].forEach((property) => word.el.style.removeProperty(property));
-    });
+    clearInline();
+    usingDefault = false;
     current = capture();
     updateFields();
     status.textContent = 'Restored the coded layout, text and letter spacing.';
   });
 
   current = capture();
-  if (!restoreSaved()) restoreExportedDefault();
+  if (!restoreSaved() && !restoreExportedDefault()) usingDefault = true;
   updateFields();
 }

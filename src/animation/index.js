@@ -8,6 +8,7 @@ import { initType } from './type.js';
 import { initFlow } from './flow.js';
 import { initTurns } from './turns.js';
 import { initContact } from './contact.js';
+import { initFocus } from './focus.js';
 
 export function mountAnimations(root) {
   const runtime = createRuntime(root);
@@ -21,6 +22,7 @@ export function mountAnimations(root) {
     initFlow(runtime);
     initContact(runtime);
     initTurns(runtime);
+    initFocus(runtime);
   } catch (error) {
     runtime.dispose();
     throw error;

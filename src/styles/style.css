@@ -223,8 +223,9 @@ a.obj:hover .obj__tag, a.obj:focus-visible .obj__tag { background: var(--blue); 
 }
 .says {
   position: absolute;
-  left: 15vw;
-  top: auto; bottom: 40svh;
+  /* Bottom left, level with the local time on the right, clear of the nine o'clock object. */
+  left: calc(3 * var(--u));
+  top: auto; bottom: 25svh;
   z-index: 6;
   margin: 0;
   font-size: max(14px, calc(1.78 * var(--u)));

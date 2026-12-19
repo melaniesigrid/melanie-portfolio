@@ -82,3 +82,7 @@
 @media (prefers-reduced-motion: reduce) {
   .shutter { display: none; }
 }
+
+/* Sections take focus when an in-page link is used from the keyboard. They are not
+   controls, so they do not draw a focus ring of their own. */
+.hero:focus, .about:focus, .work:focus, .contact:focus { outline: none; }
